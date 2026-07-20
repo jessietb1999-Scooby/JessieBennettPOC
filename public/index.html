@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <title>Food Menu</title>
+
+    <style>
+
+        body{
+            font-family: Arial, sans-serif;
+            margin:40px;
+        }
+
+        table{
+            border-collapse: collapse;
+            width:400px;
+        }
+
+        th,td{
+            border:1px solid black;
+            padding:8px;
+            text-align:left;
+        }
+
+        th{
+            background-color:#eeeeee;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <h1>Food Menu</h1>
+
+    <table>
+
+        <thead>
+
+            <tr>
+                <th>ID</th>
+                <th>Food</th>
+                <th>Price</th>
+            </tr>
+
+        </thead>
+
+        <tbody id="foodTable">
+
+        </tbody>
+
+    </table>
+
+<script>
+
+fetch("/foods")
+
+.then(response => response.json())
+
+.then(data => {
+
+    const table = document.getElementById("foodTable");
+
+    data.forEach(food => {
+
+        table.innerHTML += `
+            <tr>
+                <td>${food.id}</td>
+                <td>${food.name}</td>
+                <td>$${food.price.toFixed(2)}</td>
+            </tr>
+        `;
+
+    });
+
+})
+
+.catch(error => console.log(error));
+
+</script>
+
+</body>
+
+</html>
